@@ -97,6 +97,29 @@ soc-home-lab/
 
 ---
 
+## Custom detection engineering
+
+Beyond using Wazuh's built-in detections, this lab includes a custom
+brute-force alert built for Wazuh 5.0's new engine.
+
+**The problem:** Wazuh 5.0 removed native rule correlation (the 4.x
+`frequency`/`timeframe` XML approach no longer applies), so individual failed
+logons were detected but never correlated into a single "brute force" alert.
+
+**The solution:** a per-bucket OpenSearch Alerting monitor that counts failed
+logons (`event.code: 4625`) per source over a 5-minute window and fires one
+severity-1 alert, mapped to MITRE ATT&CK T1110.
+
+**The debugging:** the monitor initially never fired despite the query matching
+21 events. Ruled out clock skew with `timedatectl`, then a raw aggregation query
+in Dev Tools revealed 21 hits but zero buckets — the monitor grouped on
+`agent.name`, which is empty in Wazuh 5.0 (the value lives at
+`wazuh.agent.name`). A composite aggregation drops any document missing a
+group-by field, so the trigger had nothing to evaluate. Regrouping on a
+populated field fixed it.
+
+Full write-up: [custom-detection-bruteforce.md]
+
 ## Next steps
 
 - [ ] Add a custom Wazuh rule that correlates repeated failed logons into one
