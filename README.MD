@@ -67,6 +67,14 @@ write it up.
 
 ---
 
+## Lab environment
+
+| Role | Host | OS |
+|------|------|-----|
+| SIEM | Wazuh 5.0 all-in-one | Ubuntu Server |
+| Victim | WIN-VICTIM1 | Windows 11 Pro |
+| Victim | ubuntu-victim2 | Ubuntu 26.04 LTS |
+| Attacker | Parrot OS | Parrot Security |
 ## Repository layout
 
 ```
@@ -80,15 +88,4 @@ soc-home-lab/
 └── screenshots/
 ```
 
----
-
-## Lab environment
-
-| Role | Host | OS |
-|------|------|-----|
-| SIEM | Wazuh 5.0 all-in-one | Ubuntu Server |
-| Victim | WIN-VICTIM1 | Windows 11 Pro |
-| Victim | ubuntu-victim2 | Ubuntu 26.04 LTS |
-| Attacker | Parrot OS | Parrot Security |
-
-All hosts on an isolated VMware NAT network (192.168.225.0/24).
+All hosts on an isolated VMware NAT network.
